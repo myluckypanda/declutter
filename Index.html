@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Declutter Decision Helper</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        .question {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        button {
+            font-size: 1.2em;
+            margin: 10px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Declutter Decision Helper</h1>
+    <div id="questions">
+        <div id="q1" class="question active" data-yes="q2" data-no="q3">
+            <p>Have you used it in the last 12 months?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">No</button>
+        </div>
+        <div id="q2" class="question" data-yes="result_keep" data-no="q3">
+            <p>Will you use it again in the next 6 months?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">No</button>
+        </div>
+        <div id="q3" class="question" data-yes="q4" data-no="q5">
+            <p>Does it have sentimental value?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">No</button>
+        </div>
+        <div id="q4" class="question" data-yes="result_keep" data-no="q5">
+            <p>Can it be stored appropriately and takes minimal space?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">No</button>
+        </div>
+        <div id="q5" class="question" data-yes="q6" data-no="result_donate">
+            <p>Is it in good condition?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">No</button>
+        </div>
+        <div id="q6" class="question" data-yes="q7" data-no="result_donate">
+            <p>Is it worth over $100?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">q8</button>
+        </div>
+        <div id="q7" class="question" data-yes="result_sell" data-no="q8">
+            <p>Do you have time to list, negotiate and arrange pickup?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">result_donate</button>
+        </div>
+        <div id="q8" class="question" data-yes="q9" data-no="result_donate">
+            <p>Is it worth over $30?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">result_donate</button>
+        </div>
+        <div id="q9" class="question" data-yes="result_sell" data-no="result_donate">
+            <p>Can you sell it at a garage sale or drop at Cash Converters?</p>
+            <button onclick="next('yes')">Yes</button>
+            <button onclick="next('no')">result_donate</button>
+        </div>
+
+        <div id="result_keep" class="question">
+            <h2>✅ KEEP IT</h2>
+            <p>This item still serves a purpose or holds value.</p>
+        </div>
+        <div id="result_donate" class="question">
+            <h2>♻️ DONATE OR RECYCLE</h2>
+            <p>This item can find a new home or be responsibly disposed of.</p>
+        </div>
+        <div id="result_sell" class="question">
+            <h2>💰 SELL IT</h2>
+            <p>This item is worth selling—give it a second life!</p>
+        </div>
+    </div>
+
+    <script>
+        function next(answer) {
+            const current = document.querySelector(".question.active");
+            const nextId = current.dataset[answer];
+            if (!nextId) return;
+            current.classList.remove("active");
+            const nextQ = document.getElementById(nextId);
+            if (nextQ) {
+                nextQ.classList.add("active");
+            }
+        }
+    </script>
+</body>
+</html>
